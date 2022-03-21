@@ -9,3 +9,4 @@ Argus 4.0 is focused on generating argus data in endpoints.  This is critical to
 
 Argus can natively read Netflow V 4,5 and flow-tools flow formats.  We'll add to the open source branches of argus importing / converting json formatted Zeek conn.logs into Argus binary formats using our existing program raconvert.1 ... Json because we have added json processing into the argus client library, but we can just as easily do non-json formats as well.
 
+If you are interested in this feature, send email to the argus mailing list and we'll see about distributing the new code sooner than later ...
