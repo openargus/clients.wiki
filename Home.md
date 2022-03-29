@@ -1,11 +1,20 @@
 # Welcome
 Welcome to the openargus clients wiki!  Here we'll try to use GitHub to develop some new features.
 
+## Argus 4.0
+
 In preparation for Argus 4.0 we're going to move some of ArgusPro's features to the open source, such as json processing and importing other flow data into the Argus processing system.
 
-Argus 4.0 is focused on generating argus data in endpoints.  This is critical to getting the granular visibility for real cyber detection and forensics.  As a part of improving visibility throughout the network, we're also going to import data from other flow systems.  In particular, we'll want to import Zeek connection logs as many organizations generate Zeek data.
+Argus 4.0 is focused on generating argus data in as many points in the network as possible, including endpoints and wireless access points.  This is critical to getting the granular visibility for real cyber detection and forensics.  As a part of improving visibility throughout the network, we're also going to import data from other flow systems.  In particular, we'll want to import Zeek connection logs, as many organizations generate Zeek data.
 
-## Converting Zeek conn.logs to Argus
+### Argus support in the endpoint
+
+Argus 3.0 sensors run great in endpoints today.  The open source argus code is very portable, and runs in a number of operating systems, including Linux, and all Linux variants, RHEL, CentOS, Fedora, OpenSUSE, Debian, (and all of these subvariants), Windows, FreeBSD, HPUX, Solaris, IRIX, CrayOS, VxWorks, PSOS, and OpenWRT, so we have a good start.  There are specific features that are needed to achieve complete network accountability on endpoints, as there are a lot of interfaces types that exist that we all would like to monitor.  BlueTooth interfaces, RadioTaps, USB devices, VPNs, even docker interfaces are fair game for monitoring in an endpoint.  And of course there are a lot of different types of endpoints now ... cloud based VMs and containers are a part of the mix.
+
+Argus 4.0 will try to bring the experiences we've had in porting Argus and in trying to come up with some basic zero-configuration strategies for getting complete network accountability.
+
+
+### Converting Zeek conn.logs to Argus Records
 
 Argus can natively read Netflow V 4,5 and flow-tools flow formats.  And as of argus-clients.3.0.8.4 argus can convert json formatted Zeek conn.logs into Argus binary formats using our existing program raconvert.1 ... Json because we added json processing into the argus client library, but we can just as easily do non-json formats as well.
 
