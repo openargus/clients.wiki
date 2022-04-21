@@ -20,3 +20,9 @@ Argus can natively read Netflow V 4,5 and flow-tools flow formats.  And as of ar
 
 We extended raconvert.1 to take in a conversion map, using the '-f conversion.map' command-line option.  And the specific support for converting zeek con logs is done through the support/Config/raconvert.zeek.conf file.  This sample raconvert conversion map, should work for all the basic zeek conn.log variables, and as new are added, this file will need to be updated.
 
+### Converting Google VPC Logs to Argus Records
+
+raconvert.1 can convert any json formatted string into a flow record, if it contains a minimum set of flow identifiers.  Start time, an IP address or name, some metrics and optionally some metadata, is all that is needed.   
+
+This approach should work very well with Google VPC flow logs.  If we can find some real examples of VPC flow logs, we can generate a raconvert.google.conf conversion map.  Should be pretty easy ... 
+
