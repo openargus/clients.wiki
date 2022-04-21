@@ -5,7 +5,9 @@ Welcome to the openargus clients wiki!  Here we'll try to use GitHub to develop 
 
 In preparation for Argus 4.0 we're going to move some of ArgusPro's features to the open source, such as json processing and importing other flow data into the Argus processing system.
 
-Argus 4.0 is focused on generating argus data in as many points in the network as possible, including endpoints and wireless access points.  This is critical to getting the granular visibility for real cyber detection and forensics.  As a part of improving visibility throughout the network, we're also going to import data from other flow systems.  In particular, we'll want to import Zeek connection logs, as many organizations generate Zeek data.
+Argus 4.0 is focused on generating argus data in as many points in the network as possible, including external and internal high speed links, workgroup edges, endpoints and wireless access points.  This is important to getting the granular visibility for effective cyber detection and forensics. Also, there is a very large opportunity to detect sophisticated internal attack strategies by comparing data from multiple points in the network at the same time.
+
+Argus has been ported to most endpoint operating systems and OpenWRT access points, so we have a good start on getting a lot of sensors into an environment.  As a part of improving visibility throughout the network, we're also going to import data from other flow systems.  Argus already processes NetFlow and IPFIX records, but there are a lot of other flow data strategies out there. In particular, we'll want to import Zeek connection logs, as many organizations generate Zeek data, Google VPC flows, and possibly some of the single letter flows, like Qflow, Jflow, and maybe Kflow records.
 
 ### Argus support in the endpoint
 
