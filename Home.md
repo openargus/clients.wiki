@@ -9,7 +9,7 @@ Argus 5.0 is focused on generating argus data in as many points in the network a
 
 Because Argus has already been ported to most endpoint operating systems and OpenWRT access points, we have a good start on getting a lot of sensors into an environment.  As a part of improving visibility throughout the network, we're also going to import data from other flow systems.  Argus already processes NetFlow and IPFIX records, but there are a lot of other flow data strategies out there. In particular, we'll want to import Zeek connection logs, as many organizations generate Zeek data, Google VPC flows, and possibly some of the single letter flows, like Qflow, Jflow, and maybe Kflow records.
 
-### Argus Support in the Endpoint
+### Endpoint Argus Support
 
 The open source argus code is very portable, and runs in a number of operating systems, including Linux and it's variants, RHEL, Rocky, Ubuntu, Debian, Kali, FreeBSD, CentOS, Fedora, OpenSUSE, (and all of these subvariants), Windows, MacOS, AIX, SunOS, HPUX, Solaris, IRIX, CrayOS, VxWorks, PSoS, and OpenWRT, so we have a good start.  
 
@@ -29,10 +29,10 @@ To improve managing large numbers of endpoint sensors, argus supports using the 
 
 ```
 
-And filtering using the 'node' is supported in all ra* programs ... HOWEVER ... because the argus may not have access to the RA_SRCID_ALIAS file, you should apply the filter to the calling ra*, using the 'local' filter directive.
+And filtering using the 'node' is supported in all ra* programs ... HOWEVER ... when reading realtime data from a remote argus, because the remote argus may not have access to the RA_SRCID_ALIAS file, you should apply the filter to the calling ra*, using the 'local' filter directive.
 
 ```
-[carter@red clients]$ ra -S localhost -up 3 -s stime dur:6 proto saddr:16 dir daddr pkts sid:38 node:5 inf - local node red
+[carter@red clients]$ ra -S remote:561 -up 3 -s stime dur:6 proto saddr:16 dir daddr pkts sid:38 node:5 inf - local node red
        StartTime    Dur  Proto          SrcAddr   Dir            DstAddr  TotPkts                                    Sid  Node  Inf 
   1719089205.139  4.061    tcp    192.168.1.254   <?>       192.168.1.49       50   5eeb2183-59e2-45e8-848f-e48f5d30157e   red e0s5
   1719089205.347  3.005    udp    192.168.1.131    ->    239.255.255.250        7   5eeb2183-59e2-45e8-848f-e48f5d30157e   red e0s5
@@ -43,13 +43,23 @@ And filtering using the 'node' is supported in all ra* programs ... HOWEVER ... 
 
 ```
 
-### Converting Zeek conn.logs to Argus Records
+
+
+### Converting Foreign Flow Data to Argus
+
+Argus 5.0 clients provide a reconvert.1 program to convert ascii flow data to argus binary format.  This has been used to control flow data export by converting argus binary data to ascii format, so that it can be inspected and reduced, and then converted back to a binary format for processing.  One would expect this in highly controlled environments, or when sharing flow data with an external partner.  By converting an ascii format back to binary, you 'know' what data will be in the binary file, or rather, you know what is not in the binary.  This is important for excluding DSRs that may contain content, dns names, etc ...
+  
+
+This facility support converting CSV files, as well a json formatted data.
+
+
+####Zeek conn.logs to Argus Records
 
 Argus can natively read Netflow V 4,5 and flow-tools flow formats.  And as of argus-clients.3.0.8.4 argus can convert json formatted Zeek conn.logs into Argus binary formats using our existing program raconvert.1 ... Json because we added json processing into the argus client library, but we can just as easily do non-json formats as well.
 
 We extended raconvert.1 to take in a conversion map, using the '-f conversion.map' command-line option.  And the specific support for converting zeek con logs is done through the support/Config/raconvert.zeek.conf file.  This sample raconvert conversion map, should work for all the basic zeek conn.log variables, and as new are added, this file will need to be updated.
 
-### Converting Google VPC Logs to Argus Records
+#### Converting Google VPC Logs to Argus Records
 
 raconvert.1 can convert any json formatted string into a flow record, if it contains a minimum set of flow identifiers.  Start time, an IP address or name, some metrics and optionally some metadata, is all that is needed.   
 
