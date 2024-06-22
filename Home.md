@@ -19,20 +19,15 @@ To improve managing large numbers of endpoint sensors, argus supports using the 
 
 128-bit ARGUS_MONITOR_ID's are pretty unwieldy.  To make data processing easier, all ra* programs can use a RA_SRCID_ALIAS file to alias short names for the big uuid identifiers.  The aliases are "node"s and can be printed, filtered, etc ...
 
-`[carter@red clients]$ ra -S localhost -s +node
-                 StartTime        Dur      Flgs  Proto            SrcAddr  Sport   Dir            DstAddr  Dport  SrcPkts  DstPkts     SrcBytes     DstBytes State     Node 
-2024/06/22.15:22:38.842553   0.000000  e           arp      192.168.1.139          who       192.168.1.82               1        0           60            0   INT      red
-2024/06/22.15:22:38.930476   2.028915  e           arp       192.168.1.82          who      192.168.1.155               3        0          180            0   INT      red
-2024/06/22.15:22:38.930860   2.028531  e           arp       192.168.1.82          who      192.168.1.114               3        0          180            0   INT      red
-2024/06/22.15:22:38.930966   2.028426  e           arp       192.168.1.82          who      192.168.1.128               3        0          180            0   INT      red
-2024/06/22.15:22:38.931736   2.027706  e           arp       192.168.1.82          who      192.168.1.153               3        0          180            0   INT      red
-2024/06/22.15:22:39.147142   0.000000  e           udp      192.168.1.131.37889     ->    239.255.250.250.9131          1        0          150            0   INT      red
-2024/06/22.15:22:39.842539   4.001828  e           udp      192.168.1.131.43475     ->    239.255.255.250.51200         3        0          366            0   REQ      red
-2024/06/22.15:22:43.050204   2.426843              man                  0      0                   487015      2        0       15            0            0   CON      red
-2024/06/22.15:22:40.843153   5.054052              man                  0      0               4294560977      1       74       13         8027            0   CON      red
-2024/06/22.15:22:41.003790   0.000834  e           arp       192.168.1.49          who       192.168.1.82               1        1           42           60   CON      red
-2024/06/22.15:22:41.023691   0.000008  e           arp       192.168.1.82          who       192.168.1.49               1        1           60           42   CON      red
-2024/06/22.15:22:41.255548   0.000000  e           udp      192.168.1.131.44622     ->    239.255.255.250.1900          1        0          188            0   REQ      red`
+`[carter@red clients]$ ra -S localhost -up 3 -s stime dur proto saddr dir daddr pkts bytes node inf
+              StartTime        Dur  Proto            SrcAddr   Dir            DstAddr  TotPkts   TotBytes     Node  Inf 
+         1719084297.354      5.257    man                  0               4294560399      174          0      red man0
+         1719084297.079      0.000   igmp       192.168.1.17    ->    239.255.255.250        1         60      red e0s5
+         1719084297.361      4.912    udp       192.168.1.82    ->        224.0.0.251       19       6864      red e0s5
+         1719084297.928      4.003    udp      192.168.1.131    ->    239.255.255.250        3        366      red e0s5
+         1719084298.113      0.000    llc  80:5e:c0:c2:60:ca    ->  01:00:0c:cc:cc:cc        1        117      red e0s5
+         1719084298.856      4.388    tcp      192.168.1.254   <?>       192.168.1.49       90       9076      red e0s5
+         1719084299.217      4.996    udp fe80::7e64:6cff:f*    ->           ff02::fb       14       6511      red e0s5`
 
 
 
