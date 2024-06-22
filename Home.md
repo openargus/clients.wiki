@@ -19,15 +19,15 @@ To improve managing large numbers of endpoint sensors, argus supports using the 
 
 128-bit ARGUS_MONITOR_ID's are pretty unwieldy.  To make data processing easier, all ra* programs can use a RA_SRCID_ALIAS file to alias short names for the big uuid identifiers.  The aliases are "node"s and can be printed, filtered, etc ...
 
-`[carter@red clients]$ ra -S localhost -up 3 -s stime dur proto saddr dir daddr pkts bytes node inf
-              StartTime        Dur  Proto            SrcAddr   Dir            DstAddr  TotPkts   TotBytes     Node  Inf 
-         1719084297.354      5.257    man                  0               4294560399      174          0      red man0
-         1719084297.079      0.000   igmp       192.168.1.17    ->    239.255.255.250        1         60      red e0s5
-         1719084297.361      4.912    udp       192.168.1.82    ->        224.0.0.251       19       6864      red e0s5
-         1719084297.928      4.003    udp      192.168.1.131    ->    239.255.255.250        3        366      red e0s5
-         1719084298.113      0.000    llc  80:5e:c0:c2:60:ca    ->  01:00:0c:cc:cc:cc        1        117      red e0s5
-         1719084298.856      4.388    tcp      192.168.1.254   <?>       192.168.1.49       90       9076      red e0s5
-         1719084299.217      4.996    udp fe80::7e64:6cff:f*    ->           ff02::fb       14       6511      red e0s5`
+> [carter@red clients]$ ra -S localhost -up 3 -s stime dur proto saddr dir daddr pkts bytes node inf
+>               StartTime        Dur  Proto            SrcAddr   Dir            DstAddr  TotPkts   TotBytes     Node  Inf 
+>          1719084297.354      5.257    man                  0               4294560399      174          0      red man0
+>          1719084297.079      0.000   igmp       192.168.1.17    ->    239.255.255.250        1         60      red e0s5
+>          1719084297.361      4.912    udp       192.168.1.82    ->        224.0.0.251       19       6864      red e0s5
+>          1719084297.928      4.003    udp      192.168.1.131    ->    239.255.255.250        3        366      red e0s5
+>          1719084298.113      0.000    llc  80:5e:c0:c2:60:ca    ->  01:00:0c:cc:cc:cc        1        117      red e0s5
+>          1719084298.856      4.388    tcp      192.168.1.254   <?>       192.168.1.49       90       9076      red e0s5
+>          1719084299.217      4.996    udp fe80::7e64:6cff:f*    ->           ff02::fb       14       6511      red e0s5
 
 
 
