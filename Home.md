@@ -1,11 +1,11 @@
 # Welcome
 Welcome to the openargus clients wiki!  Here we'll try to use GitHub to develop some new features.
 
-## Argus 4.0
+## Argus 5.0
 
-In preparation for Argus 4.0 we're going to move some of ArgusPro's features to the open source, such as json processing and importing other flow data into the Argus processing system.
+In preparation for Argus 5.0 we're going to move some of ArgusPro's features to the open source, such as extended Argus source id's, expanded behavioral analytics, json processing, importing other flow data into the Argus processing system, enhanced content capture and processing, and new tunnel support.
 
-Argus 4.0 is focused on generating argus data in as many points in the network as possible, including external and internal high speed links, workgroup edges, endpoints and wireless access points.  This is important to getting the granular visibility for effective cyber detection and forensics. Also, there is a very large opportunity to detect sophisticated internal attack strategies by comparing data from multiple points in the network at the same time.
+Argus 5.0 is focused on generating argus data in as many points in the network as possible, including external and internal high speed links, workgroup edges, endpoints and wireless access points.  This is important to getting the granular visibility for effective cyber detection and forensics. Also, there is a very large opportunity to detect sophisticated internal attack strategies by comparing data from multiple points in the network at the same time.  This includes a specific focus on Argus in endpoints. 
 
 Argus has been ported to most endpoint operating systems and OpenWRT access points, so we have a good start on getting a lot of sensors into an environment.  As a part of improving visibility throughout the network, we're also going to import data from other flow systems.  Argus already processes NetFlow and IPFIX records, but there are a lot of other flow data strategies out there. In particular, we'll want to import Zeek connection logs, as many organizations generate Zeek data, Google VPC flows, and possibly some of the single letter flows, like Qflow, Jflow, and maybe Kflow records.
 
@@ -13,7 +13,7 @@ Argus has been ported to most endpoint operating systems and OpenWRT access poin
 
 Argus 3.0 sensors run great in endpoints today.  The open source argus code is very portable, and runs in a number of operating systems, including Linux, and all Linux variants, RHEL, CentOS, Fedora, OpenSUSE, Debian, (and all of these subvariants), Windows, FreeBSD, HPUX, Solaris, IRIX, CrayOS, VxWorks, PSOS, and OpenWRT, so we have a good start.  There are specific features that are needed to achieve complete network accountability on endpoints, as there are a lot of interfaces types that exist that we all would like to monitor.  BlueTooth interfaces, RadioTaps, USB devices, VPNs, even docker interfaces are fair game for monitoring in an endpoint.  And of course there are a lot of different types of endpoints now ... cloud based VMs and containers are a part of the mix.
 
-Argus 4.0 will try to bring the experiences we've had in porting Argus and in trying to come up with some basic zero-configuration strategies for getting complete network accountability.
+Argus 5.0 will try to bring the experiences we've had in porting Argus and in trying to come up with some basic zero-configuration strategies for getting complete network accountability.
 
 
 ### Converting Zeek conn.logs to Argus Records
