@@ -20,7 +20,7 @@ To improve managing large numbers of endpoint sensors, argus supports using the 
 128-bit ARGUS_MONITOR_ID's are pretty unwieldy.  To make data processing easier, all ra* programs can use a RA_SRCID_ALIAS file to alias short names for the big uuid identifiers.  The aliases are "node"s and can be printed, filtered, etc ...
 
 [carter@red clients]$ ra -S localhost -up 3 -s stime dur proto saddr dir daddr pkts bytes node inf
-              StartTime        Dur  Proto            SrcAddr   Dir            DstAddr  TotPkts   TotBytes     Node  Inf 
+              StartTime        Dur  Proto            SrcAddr   Dir            DstAddr  TotPkts   TotBytes     Node  Inf
          1719084297.354      5.257    man                  0               4294560399      174          0      red man0
          1719084297.079      0.000   igmp       192.168.1.17    ->    239.255.255.250        1         60      red e0s5
          1719084297.361      4.912    udp       192.168.1.82    ->        224.0.0.251       19       6864      red e0s5
