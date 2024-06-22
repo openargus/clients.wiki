@@ -46,6 +46,13 @@ And filtering using the 'node' is supported in all ra* programs ... HOWEVER ... 
 ```
 
 
+### JSON Output Format
+
+All ra* programs can now support writing its output as Json.  The types of output argus-3.x supported was space separated, comma separated, any token separated files, along with XML output.  XML has lost its usefulness with the introduction of Json, and with the use of CSV and Json as the primary input formats for AI/ML routines, argus-clients have made the shift to supporting Json as its primary output.
+
+Argus has also modified its ArgusLabel structure to support Json formatted buffers.  ra* programs still support the basic Metadata standards for Labels.
+
+
 
 ### Converting Foreign Flow Data to Argus
 
