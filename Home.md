@@ -1,9 +1,20 @@
 # Welcome
-Welcome to the openargus clients wiki!  Here we'll try to use the powers of GitHub to develop some new features.
+Welcome to the Argus clients wiki!  Here we'll try to use the powers of GitHub to develop and manage new features of argus data processing.
 
-## Argus 5.0.0
+The Argus project is composed of two efforts.
+   1. Network flow data generation
+   2. Flow data processing
 
-In Argus 5.0 we moved some of ArgusPro's features to the open source, such as 128-bit Argus source id's, Argus events, expanded behavioral analytics, json processing, importing other flow data into the Argus processing system, enhanced content capture and processing, and new tunnel support.
+The network flow data generation has been referred to as the Argus Server, and the processing component is referred to as the Argus Clients.  Over the years, we've moved to referring to the network flow sensor as Argus, and Clients as the sensor data processing elements.
+
+Argus clients can be categorized into 5 basic groups:
+   1. Data Collection
+   2. Data Distribution
+   3. Data Storage Management
+   4. Data Analytics
+   4. Data Visualization
+
+In Argus 5.0 we moved some of the commercial ArgusPro features into the open source, and we've added a significant amount of tech into the clients distribution to demonstrate the features. , such as 128-bit Argus source id's, Argus events, expanded behavioral analytics, json processing, importing other flow data into the Argus processing system, enhanced content capture and processing, and new tunnel support.
 
 Argus 5.0 is focused on generating argus data in as many points in the network as possible, including external and internal high speed links, workgroup edges, endpoints and wireless access points.  This is important to addressing the cyber security challenges that enterprises face today.  This involves granular visibility inside the enterprise, to support effective cyber detection and forensics. With increased network visibility inside the enterprise, there are new opportunities for sophisticated detections by correlating data from multiple points in the network at or near the same time. 
 
