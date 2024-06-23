@@ -10,7 +10,7 @@ The network flow data generation has been referred to as the Argus Server, and t
 Argus clients can be categorized into 5 basic groups:
    1. [Data Collection](../Argus-Data-Collection.md)
    2. [Data Distribution](../Argus-Data-Distribution.md)
-   3. Data Storage Management
+   3. [Data Management](../Argus-Data-Management.md)
    4. [Data Processing](../Argus-Data-Analytics.md)
    4. [Data Visualization](../Argus-Data-Visualization.md)
 
