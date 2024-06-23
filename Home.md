@@ -8,11 +8,11 @@ The Argus project is composed of two efforts.
 The network flow data generation has been referred to as the Argus Server, and the processing component is referred to as the Argus Clients.  Over the years, we've moved to referring to the network flow sensor as Argus, and Clients as the sensor data processing elements.
 
 Argus clients can be categorized into 5 basic groups:
-   1. [Data Collection](./Argus-Data-Collection.md)
-   2. [Data Distribution](./Argus-Data-Distribution.md)
-   3. [Data Management](./Argus-Data-Management.md)
-   4. [Data Processing](./Argus-Data-Analytics.md)
-   4. [Data Visualization](./Argus-Data-Visualization.md)
+   1. [Data Collection](./Argus-Data-Collection)
+   2. [Data Distribution](./Argus-Data-Distribution)
+   3. [Data Management](./Argus-Data-Management)
+   4. [Data Processing](./Argus-Data-Analytics)
+   4. [Data Visualization](./Argus-Data-Visualization)
 
 # Argus Clients 5.0
 In Argus 5.0 we made contributions to all 5 groups, with a focus on analytics.  We moved some of the commercial ArgusPro features into the open source, and we've added a significant amount of tech into the clients distribution to demonstrate the features. This includes 128-bit Argus source id's, Argus events, expanded behavioral analytics, json processing, converting foreign flow data into the Argus processing system, enhanced content capture and processing, and new tunnel support.
