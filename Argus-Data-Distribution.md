@@ -1,3 +1,0 @@
-# Argus Data Distribution
-
-## Radium
