@@ -8,7 +8,7 @@ The Argus project is composed of two efforts.
 The network flow data generation is referred to as the Argus Server or Sensor, and the processing component is referred to as the Argus Clients.  Over the years, we've moved to referring to the **Argus** as the network flow sensor, and **Clients** as the sensor data processing elements.
 
 Argus clients can be categorized into 5 basic groups:
-   1. [Data Collection and Distribution](./Argus-Data-Collection)
+   1. [Data Collection and Distribution](./Argus-Data-Collection-and-Distribution)
    2. [Data Management](./Argus-Data-Management)
    3. [Data Processing](./Argus-Data-Processing)
    4. [Data Analytics](./Argus-Data-Analytics)
