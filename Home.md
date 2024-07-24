@@ -21,13 +21,32 @@ Argus 5.0 is focused on generating argus data in as many points in the network a
 
 Because Argus has already been ported to most endpoint operating systems and OpenWRT access points, we have a good start on getting a lot of sensors into an environment.  As a part of improving visibility throughout the network, we're also going to import data from other flow systems.  Argus already processes NetFlow and IPFIX records, but there are a lot of other flow data strategies out there. In particular, we'll want to import Zeek connection logs, as many organizations generate Zeek data, Google VPC flows, and possibly some of the single letter flows, like Qflow, Jflow, and maybe Kflow records.
 
+
 ### Endpoint Argus Support
 
-The open source argus code is very portable, and runs in a number of operating systems, including Linux and it's variants, RHEL, Rocky, Ubuntu, Debian, Kali, FreeBSD, CentOS, Fedora, OpenSUSE, (and all of these subvariants), Windows, MacOS, AIX, SunOS, HPUX, Solaris, IRIX, CrayOS, VxWorks, PSoS, and OpenWRT, so we have a good start.  
+The open source argus code is very portable, and runs in a number of operating systems, including Linux and it's variants, RHEL, Rocky, Ubuntu, Debian, Kali, FreeBSD, CentOS, Fedora, OpenSUSE, and all of these sub-variants, Windows, MacOS, AIX, SunOS, HPUX, Solaris, IRIX, CrayOS, VxWorks, PSoS, and OpenWRT, so we have a good start.  
 
-Argus 5.0 sensors run great in endpoints, and with a few changes to libpcap, we can attain < 0.5% avg CPU utilization for an argus daemon on most commercial endpoints (Windows, MacOS, Linux).  There are specific features that are useful to achieve complete network accountability on endpoints, as there are a lot of interfaces types that exist that we all would like to monitor.  BlueTooth interfaces, RadioTaps, USB devices, VPNs, even docker interfaces are fair game for monitoring in an endpoint.  And of course there are a lot of different types of endpoints now ... cloud based VMs and containers are an important part of the mix.
+Argus 5.0 sensors run great in endpoints.  They have a very small footprint, and the CPU resources needed are very small.  And with a few changes to libpcap, Argus can attain < 0.5% avg CPU utilization for an argus daemon on most commercial endpoints (Windows, MacOS, Linux).  There are specific features that are useful to achieve complete network accountability on endpoints, as there are can be a lot of physical and virtual interface types that we all would like to monitor.  BlueTooth interfaces, RadioTaps, USB devices, VPNs, even VMs and Docker interfaces are fair game for monitoring in an endpoint.  And of course there are a lot of different types of endpoints now ... cloud based VMs and containers are an important part of the mix.
 
-#### Argus Source ID Modifications
+The key to a successful endpoint argus is reliability, low resource utilization and zero-configuration / management.  In the Argus Project, we have addressed these issues and Argus should be a good candidate for generating network visibility in the endpoint.
+
+#### Argus Sensor Reliability
+
+The Open Argus sensor is a very mature network flow monitor with exceptional stability, performance and reliability.  The source code has matured, is well reviewed and is running in 100's of operational environments, including national critical infrastructure.  It has been operational in the US DoD for over 20 years, and operates at 100Gbps in several leading FFRDC's, Supercomputer Centers, and US Universities.  It is this same sensor that we are advocating to run in endpoints, workstations, laptops, tablets, wireless routers and Android phones, generating flow data for every packet sent and received, on all interfaces, physical and virtual, with local storage of the network audit data.
+
+#### Low Resource Utilization
+
+The Open Argus sensor is a very mature network flow monitor with a very low resource footprint.  The vanilla open source binary is only 600K bytes in size when 'strip'ed, and its footprint can be reduced to below 120K with aggressive minimization of static memory allocations.  
+
+The Argus Project offers binary MacOS and Windows sensors, and the average CPU utilization on an Apple iMac running macOS Sonoma 14.5 with 21 network interfaces is 0.5% CPU.  That seems like a lot of interfaces for an iMac, but this is pretty standard for a Mac.
+On Windows 11, the average utilization is around 0.25%.
+
+Memory usage is based on the number of concurrent flows that argus is tracking plus fixed memory needed to monitor each interface (hash tables, input buffers).  On my iMac mentioned above, when tracking about 225 simultaneous flows, vanilla open source argus is using 125MB of ram.  On Windows, the memory usage reporting is different (shared vs dynamic memory?) and the task manager reports 36MB of memory to the same environment within a VM.
+
+
+#### Zero-Configuration
+
+##### Argus Source ID Modifications
 
 To improve managing large numbers of endpoint sensors, argus supports using the hostuuid as the argus source id.  With this feature, argus can be deployed as a zero-configuration daemon (no conf file mods needed), and to improve visibility on endpoints, argus will generally add the 'inf' to the flow key of every flow it monitors.  This means that argus-clients should expect from endpoint argi flow data that has a 128-bit source id, and a 4-char interface identifier, where the flow was monitored.
 
